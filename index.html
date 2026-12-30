@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BravaLoop — Discover more. Experience Brava.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-med: #183F46;
+      --sea-green: #668C89;
+      --coastal-mist: #D5DED5;
+      --warm-sand: #E9DCC6;
+      --terracotta: #B87955;
+      --cream: #F7F2EA;
+      --text-dark: #183F46;
+      --text-muted: #466164;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAV */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(247, 242, 234, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(24, 63, 70, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 38px;
+      width: auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #a36744;
+    }
+
+    .btn-dark {
+      background-color: var(--deep-med);
+      color: #fff;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 118px 24px 72px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.8vw, 4rem);
+      color: var(--deep-med);
+      margin-bottom: 14px;
+    }
+
+    .slogan-pill {
+      display: inline-block;
+      background: var(--coastal-mist);
+      color: var(--deep-med);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-image-card {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(24, 63, 70, 0.14);
+      border: 1px solid rgba(24, 63, 70, 0.08);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 52px;
+    }
+
+    .section-header span {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sea-green);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+    }
+
+    .bg-sand {
+      background-color: var(--warm-sand);
+    }
+
+    .bg-mist {
+      background-color: var(--coastal-mist);
+    }
+
+    /* PROBLEM & USP */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .split-center {
+      align-items: center;
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 10px 28px rgba(24, 63, 70, 0.06);
+      border: 1px solid rgba(24, 63, 70, 0.06);
+    }
+
+    .panel-dark {
+      background: var(--deep-med);
+      color: #fff;
+    }
+
+    .panel-dark p, .panel-dark li {
+      color: var(--coastal-mist);
+    }
+
+    .panel h3 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      margin-top: 12px;
+    }
+
+    .panel li {
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    /* HOW IT WORKS */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+    }
+
+    .step-item:nth-child(1) .step-num { background: var(--sea-green); }
+    .step-item:nth-child(3) .step-num { background: var(--deep-med); }
+
+    .step-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .mockup-frame {
+      max-width: 360px;
+      margin: 0 auto;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(24, 63, 70, 0.16);
+    }
+
+    /* FOR WHOM (PERSONA) */
+    .persona-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 14px 36px rgba(24, 63, 70, 0.08);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .persona-badge {
+      background: var(--deep-med);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .persona-monogram {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .persona-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--warm-sand);
+      margin-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 16px;
+    }
+
+    .persona-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .meta-box {
+      background: var(--cream);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .meta-box strong {
+      display: block;
+      color: var(--deep-med);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* VISUALS: MOODBOARD, HEX, FONTS */
+    .visual-identity-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .img-panel {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(24, 63, 70, 0.08);
+    }
+
+    .img-panel img {
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .img-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .swatch {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(24, 63, 70, 0.1);
+      text-align: center;
+    }
+
+    .swatch-color {
+      height: 54px;
+    }
+
+    .swatch-info {
+      padding: 8px 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--deep-med);
+    }
+
+    .swatch-info span {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+    }
+
+    /* SHOW DELIVERABLES (APP ICON + LANDING + IG AD) */
+    .show-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .app-icon-showcase {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin: 24px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 24px rgba(24, 63, 70, 0.16);
+      padding: 14px;
+    }
+
+    .app-icon-dark { background: var(--deep-med); }
+    .app-icon-mist { background: var(--coastal-mist); }
+    .app-icon-terra { background: var(--terracotta); }
+
+    .app-icon img {
+      max-height: 100%;
+      width: auto;
+    }
+
+    .app-icon-dark img, .app-icon-terra img {
+      filter: brightness(0) invert(1);
+    }
+
+    /* INSTAGRAM AD */
+    .ig-card {
+      max-width: 390px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(24, 63, 70, 0.12);
+      border: 1px solid rgba(24, 63, 70, 0.1);
+    }
+
+    .ig-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(24, 63, 70, 0.06);
+    }
+
+    .ig-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ig-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--warm-sand);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ig-handle { font-size: 0.88rem; font-weight: 700; color: var(--deep-med); }
+    .ig-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    .ig-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--coastal-mist);
+      color: var(--deep-med);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .ig-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    .ig-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ig-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 20px 20px;
+      background: linear-gradient(to top, rgba(24, 63, 70, 0.92), rgba(24, 63, 70, 0));
+      color: #fff;
+    }
+
+    .ig-overlay h3 { font-size: 1.45rem; margin-bottom: 6px; }
+    .ig-overlay p { font-size: 0.88rem; color: var(--warm-sand); }
+
+    .ig-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--warm-sand);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--deep-med);
+    }
+
+    .ig-caption {
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* CTA BANNER */
+    .cta-box {
+      background: var(--deep-med);
+      color: #fff;
+      border-radius: 28px;
+      padding: 64px 40px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: var(--coastal-mist);
+      max-width: 560px;
+      margin: 0 auto 30px;
+      font-size: 1.08rem;
+    }
+
+    /* 3 EARLY LOGO VARIANTS */
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 24px 0 44px;
+    }
+
+    .variant-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      border: 1px dashed rgba(24, 63, 70, 0.25);
+    }
+
+    .variant-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--warm-sand);
+      color: var(--deep-med);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .variant-preview {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--deep-med);
+      padding: 18px 10px;
+      background: var(--cream);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .variant-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* AI LOG TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid rgba(24, 63, 70, 0.1);
+      box-shadow: 0 10px 24px rgba(24, 63, 70, 0.05);
+      margin-bottom: 44px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(24, 63, 70, 0.08);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--deep-med);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(213, 222, 213, 0.18);
+    }
+
+    .tool-pill {
+      display: inline-block;
+      background: var(--coastal-mist);
+      color: var(--deep-med);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* REFLECTION */
+    .reflection-box {
+      background: #fff;
+      border-left: 5px solid var(--terracotta);
+      border-radius: 0 20px 20px 0;
+      padding: 32px 36px;
+      box-shadow: 0 10px 28px rgba(24, 63, 70, 0.06);
+    }
+
+    .reflection-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      color: var(--deep-med);
+    }
+
+    .reflection-box p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep-med);
+      color: var(--warm-sand);
+      padding: 52px 24px 36px;
+      text-align: center;
+    }
+
+    footer .team {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: var(--coastal-mist);
+    }
+
+    .made-with-ai {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(213, 222, 213, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-badge {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ai-tools-list {
+      font-size: 0.88rem;
+      color: var(--warm-sand);
+    }
+
+    @media (max-width: 920px) {
+      .hero, .split, .persona-card, .show-grid, .variant-grid, .visual-identity-grid {
+        grid-template-columns: 1fr;
+      }
+      .swatches {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      nav a:not(.btn) {
+        display: none;
+      }
+      .hero {
+        padding-top: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="bravaloop_logo.png" alt="BravaLoop Logo" />
+      </a>
+      <nav>
+        <a href="#problem-usp">Problem &amp; USP</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#for-whom">For Whom</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#show">Show</a>
+        <a href="#behind-the-scenes">Behind the Scenes</a>
+        <a href="#cta" class="btn btn-primary">Explore Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div>
+      <span class="hero-eyebrow">One Brief · Costa Brava in Winter</span>
+      <h1>BravaLoop</h1>
+      <div class="slogan-pill">“Discover more. Experience Brava.”</div>
+      <p>
+        Discover the Costa Brava beyond summer. BravaLoop connects international visitors with local people during the low season—from a fisherman's breakfast to a cooking class at home, keeping the value local.
+      </p>
+      <div class="hero-actions">
+        <a href="#how-it-works" class="btn btn-primary">Explore Now →</a>
+        <a href="#behind-the-scenes" class="btn btn-dark">Behind the Scenes</a>
+      </div>
+    </div>
+    <div class="hero-image-card">
+      <img src="hero.png" alt="BravaLoop — Costa Brava in winter" />
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM & USP -->
+  <section id="problem-usp" class="bg-sand">
+    <div class="container">
+      <div class="section-header">
+        <span>Problem &amp; USP</span>
+        <h2>The Costa Brava is more than a summer destination.</h2>
+        <p>Why winter tourism needs a local-first platform.</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <span class="hero-eyebrow" style="margin-bottom:8px;">The Problem</span>
+          <h3>Great places, hard to find off-season</h3>
+          <p style="color: var(--text-muted);">
+            Outside July and August, international visitors struggle to plan meaningful trips along the Costa Brava.
+          </p>
+          <ul>
+            <li>Low tourist demand leaves local businesses and hosts under-booked in winter.</li>
+            <li>Travellers don't know which coastal villages, trails or restaurants remain open.</li>
+            <li>Most online information is fragmented, summer-focused, or missing in English.</li>
+          </ul>
+        </div>
+        <div class="panel panel-dark">
+          <span class="hero-eyebrow" style="color: var(--warm-sand); margin-bottom:8px;">Our USP (Unique Selling Proposition)</span>
+          <h3>“We don't just show tourists where to go. We show them how to experience the Costa Brava like a local.”</h3>
+          <p>
+            BravaLoop turns the quiet Mediterranean winter into an authentic, bookable experience directly hosted by residents.
+          </p>
+          <ul>
+            <li>Curated low-season activities: fisherman's breakfasts, home cooking, and guided walks.</li>
+            <li>Peaceful coves and historic villages without mass-tourism crowds.</li>
+            <li>Direct local impact: every euro stays inside coastal communities year-round.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="container split split-center">
+      <div>
+        <span class="hero-eyebrow">How It Works</span>
+        <h2 style="font-size: clamp(2rem, 3.2vw, 2.7rem); margin-bottom: 14px;">Your next winter adventure in 3 simple steps.</h2>
+        <p style="color: var(--text-muted);">
+          Everything Giulia needs to discover, choose and experience authentic local plans on the Costa Brava in one mobile app.
+        </p>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Explore</h3>
+              <p>Browse verified local recommendations, hidden villages and winter routes available in English.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Choose</h3>
+              <p>Pick experiences that match your vibe—from Camí de Ronda walks to traditional home cooking.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Experience</h3>
+              <p>Meet local hosts, enjoy the quieter Mediterranean, and support local businesses directly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-frame">
+        <img src="app-mockup.png" alt="BravaLoop iOS App Mockup" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FOR WHOM (AUDIENCE PORTRAIT: ONE MAIN CLIENT) -->
+  <section id="for-whom" class="bg-mist">
+    <div class="container">
+      <div class="section-header">
+        <span>For Whom · Main Client</span>
+        <h2>Built for the Young Explorer</h2>
+        <p>Out of three profiles we researched, we focused on young international travellers seeking authentic weekend getaways.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-badge">
+          <div class="persona-monogram">GR</div>
+          <h3 style="font-size: 1.6rem;">Giulia Rossi</h3>
+          <p style="color: var(--coastal-mist); font-size: 0.92rem;">28 · Milan, Italy · Marketing Specialist</p>
+          <p class="persona-quote">“I want to discover places beyond the typical tourist season and experience them like a local.”</p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.45rem; margin-bottom: 10px;">Why Giulia is our core audience</h3>
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            Giulia travels with her partner and friends for spontaneous weekend trips. She discovers aesthetic destinations on <strong>Instagram, TikTok and Pinterest</strong>, books smoothly via mobile apps, and needs reliable English recommendations for winter.
+          </p>
+          <div class="persona-meta">
+            <div class="meta-box">
+              <strong>Interests</strong>
+              Gastronomy, photography, hiking &amp; coastal villages
+            </div>
+            <div class="meta-box">
+              <strong>Pain Point</strong>
+              Doesn't know what is open or worth visiting in winter
+            </div>
+            <div class="meta-box">
+              <strong>Languages</strong>
+              Italian &amp; English
+            </div>
+            <div class="meta-box">
+              <strong>Digital Habits</strong>
+              Instagram, TikTok, Pinterest, Google, Booking &amp; Airbnb
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VISUALS (MOODBOARD, COLOURS IMAGE, HEX, FONTS & FINAL LOGO) -->
+  <section id="visuals">
+    <div class="container">
+      <div class="section-header">
+        <span>Visual Identity</span>
+        <h2>Moodboard, Colours, Fonts &amp; Final Logo</h2>
+        <p>A peaceful, editorial Mediterranean identity built for young international explorers.</p>
+      </div>
+
+      <div class="visual-identity-grid">
+        <div class="img-panel">
+          <img src="moodboard.jpg" alt="BravaLoop Visual Moodboard" />
+          <div class="img-caption">Moodboard — Quiet coves, stone villages, winter sunlight &amp; local texture</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="img-panel" style="text-align: center;">
+            <img src="bravaloop_logo.png" alt="BravaLoop Final Logo" style="max-height: 120px; width: auto; margin: 10px auto;" />
+            <div class="img-caption">Final Logo — Editorial “B” uniting pine, Mediterranean wave &amp; winter sun</div>
+          </div>
+          <div class="img-panel">
+            <img src="fonts.jpg" alt="BravaLoop Typography: Playfair Display and DM Sans" />
+            <div class="img-caption">Fonts — <strong>Playfair Display</strong> (headings) &amp; <strong>DM Sans</strong> (body, buttons &amp; UI)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="img-panel" style="margin-top: 24px;">
+        <img src="colours.png" alt="BravaLoop Official Colour Palette" />
+        <div class="img-caption">Official Colour Palette · #183F46 · #668C89 · #D5DED5 · #E9DCC6 · #B87955</div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #183F46;"></div>
+          <div class="swatch-info">#183F46<span>Deep Med</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #668C89;"></div>
+          <div class="swatch-info">#668C89<span>Sea Green</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #D5DED5;"></div>
+          <div class="swatch-info">#D5DED5<span>Coastal Mist</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #E9DCC6;"></div>
+          <div class="swatch-info">#E9DCC6<span>Warm Sand</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #B87955;"></div>
+          <div class="swatch-info">#B87955<span>Terracotta</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SHOW ITEMS FROM THE BRIEF (APP ICON, LANDING PAGE, INSTAGRAM AD) -->
+  <section id="show" class="bg-sand">
+    <div class="container">
+      <div class="section-header">
+        <span>Brief Deliverables · “Show”</span>
+        <h2>App Icon, Landing Page &amp; Instagram Ad</h2>
+        <p>Every required visual asset from the <em>Costa Brava in Winter</em> brief, unified under one brand system.</p>
+      </div>
+
+      <div class="show-grid">
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="panel">
+            <span class="hero-eyebrow" style="margin-bottom:6px;">Show #1 · App Icon System</span>
+            <h3>iOS App Icon Variants</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              Three high-contrast app icons built from the final BravaLoop mark for light, dark and seasonal campaign themes.
+            </p>
+            <div class="app-icon-showcase">
+              <div class="app-icon app-icon-dark" title="Deep Mediterranean #183F46">
+                <img src="bravaloop_logo.png" alt="BravaLoop Dark App Icon" />
+              </div>
+              <div class="app-icon app-icon-mist" title="Coastal Mist #D5DED5">
+                <img src="bravaloop_logo.png" alt="BravaLoop Mist App Icon" />
+              </div>
+              <div class="app-icon app-icon-terra" title="Terracotta #B87955">
+                <img src="bravaloop_logo.png" alt="BravaLoop Terracotta App Icon" />
+              </div>
+            </div>
+            <div class="img-caption">#183F46 · #D5DED5 · #B87955</div>
+          </div>
+
+          <div class="panel">
+            <span class="hero-eyebrow" style="margin-bottom:6px;">Show #2 · Landing Page</span>
+            <h3>Full Live Landing Page</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;">
+              This entire website delivers the live landing page, complete with the hero, problem &amp; USP, 3-step guide, persona, visuals, CTA and AI process log.
+            </p>
+            <img src="landingpage.png" alt="BravaLoop Landing Page Concept Overview" style="border-radius: 14px; border: 1px solid rgba(24,63,70,0.08);" />
+          </div>
+        </div>
+
+        <div>
+          <span class="hero-eyebrow" style="display:block; text-align:center; margin-bottom:10px;">Show #3 · Instagram Ad (4:5)</span>
+          <div class="ig-card">
+            <div class="ig-top">
+              <div class="ig-user">
+                <div class="ig-avatar">
+                  <img src="bravaloop_logo.png" alt="BravaLoop mark" />
+                </div>
+                <div>
+                  <div class="ig-handle">bravaloop.app</div>
+                  <div class="ig-sub">Sponsored · Costa Brava</div>
+                </div>
+              </div>
+              <span class="ig-tag">4:5 Ad</span>
+            </div>
+            <div class="ig-media">
+              <img src="instagram-ad.png" alt="BravaLoop Instagram Ad" />
+              <div class="ig-overlay">
+                <h3>Winter smells like pine &amp; sea.</h3>
+                <p>Fisherman breakfasts, home cooking classes &amp; quiet coves.</p>
+              </div>
+            </div>
+            <div class="ig-cta-bar">
+              <span>Discover more. Experience Brava.</span>
+              <span>Try the App →</span>
+            </div>
+            <div class="ig-caption">
+              <strong>bravaloop.app</strong> Skip the August queues. Book authentic winter tables, coastal walks and local hosts across the Costa Brava—where every euro stays local. #CostaBravaWinter #SlowTravel #BravaLoop
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CALL TO ACTION -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to discover a different Costa Brava?</h2>
+        <p>Start exploring and find your next local experience. Your Costa Brava story starts here.</p>
+        <a href="#" class="btn btn-primary">Explore Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BEHIND THE SCENES -->
+  <section id="behind-the-scenes" class="bg-mist">
+    <div class="container">
+      <div class="section-header">
+        <span>Behind the Scenes · Step 10</span>
+        <h2>AI Process, Early Logos &amp; Reflection</h2>
+        <p>How we directed AI across every step—generating options, checking availability, critiquing outputs and editing manually.</p>
+      </div>
+
+      <!-- 3 EARLY LOGO VARIANTS -->
+      <h3 style="font-size: 1.55rem; margin-bottom: 6px; color: var(--deep-med);">3 Early Logo Variants (Before the Final Mark)</h3>
+      <p style="color: var(--text-muted); margin-bottom: 16px;">From 10+ AI-generated concepts, these three early directions were tested and refined before arriving at our final BravaLoop logo.</p>
+      <div class="variant-grid">
+        <div class="variant-card">
+          <span class="variant-badge">Variant 01 · Discarded</span>
+          <div class="variant-preview" style="font-style: italic;">bravaloop</div>
+          <p>Lowercase script wordmark with small terracotta leaves. Felt too soft and lacked a standalone app icon mark.</p>
+        </div>
+        <div class="variant-card">
+          <span class="variant-badge">Variant 02 · Discarded</span>
+          <div class="variant-preview" style="letter-spacing: 0.08em;">ARCH · B</div>
+          <p>Mediterranean stone arch framing waves and sun. Rich in detail, but lost legibility at small mobile icon sizes.</p>
+        </div>
+        <div class="variant-card">
+          <span class="variant-badge">Variant 03 · Evolving</span>
+          <div class="variant-preview" style="font-weight: 700;">B &amp; ∞ Loop</div>
+          <p>Interlocking serif <strong>B</strong> with an infinity loop and sunrise rays. Became the direct foundation for our final refined mark.</p>
+        </div>
+      </div>
+
+      <!-- AI LOG WITH 12 PROMPTS -->
+      <h3 style="font-size: 1.55rem; margin-bottom: 14px; color: var(--deep-med);">AI Log (12 Prompts &amp; Tools)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 48px;">#</th>
+              <th style="width: 150px;">Step / Stage</th>
+              <th style="width: 140px;">Tool</th>
+              <th>Prompt Summary</th>
+              <th>Human Decision / Edit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>Brief Analysis</td>
+              <td><span class="tool-pill">ChatGPT</span></td>
+              <td>“Give us 3 risks and 3 opportunities for a Costa Brava winter tourism app connecting visitors with locals.”</td>
+              <td>Selected low demand, limited availability, and weather as key risks to solve in our messaging.</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>Audience Portraits</td>
+              <td><span class="tool-pill">ChatGPT</span></td>
+              <td>“Create 3 distinct international target audience portraits for Costa Brava off-season travel.”</td>
+              <td>Rejected the 35–55 and 55–70 segments to focus on <strong>Young Explorers (22–30)</strong> for higher social shareability.</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>Buyer Persona</td>
+              <td><span class="tool-pill">ChatGPT</span></td>
+              <td>“Build a detailed buyer persona for a 28-year-old Italian traveller looking for winter weekend getaways.”</td>
+              <td>Refined Giulia Rossi’s digital habits (Instagram, TikTok, Pinterest) and rewrote her personal motto.</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>Naming Brainstorm</td>
+              <td><span class="tool-pill">ChatGPT</span></td>
+              <td>“Generate 20 brand names in 4 styles: Descriptive, Creative &amp; Emotional, Modern &amp; Catchy, Local &amp; Authentic.”</td>
+              <td>Shortlisted <em>Hidden Brava</em>, <em>BravaLoop</em>, and <em>Winter Whispers</em>; checked online availability and discarded <em>Winter Whispers</em>.</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td>Brand Idea &amp; Critique</td>
+              <td><span class="tool-pill">ChatGPT</span></td>
+              <td>“Write 5 brand identity statements and critique each version’s strengths and weaknesses in a table.”</td>
+              <td>Combined winter positioning with local connection to lock our core USP statement.</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td>Colour Palette &amp; Fonts</td>
+              <td><span class="tool-pill">ChatGPT + Canva</span></td>
+              <td>“Suggest a calm Mediterranean winter colour palette with HEX codes and 2 Google Fonts pairing editorial style with mobile legibility.”</td>
+              <td>Locked exact HEX codes (<code>#183F46</code>, <code>#668C89</code>, <code>#D5DED5</code>, <code>#E9DCC6</code>, <code>#B87955</code>) and Playfair Display + DM Sans.</td>
+            </tr>
+            <tr>
+              <td>07</td>
+              <td>Logo Exploration</td>
+              <td><span class="tool-pill">AI Image Generator</span></td>
+              <td>“Create 10 minimalist editorial logo variants for BravaLoop combining letter B, Mediterranean pine, waves and winter sun.”</td>
+              <td>Eliminated script and detailed arch concepts; selected the serif B + wave/sun direction.</td>
+            </tr>
+            <tr>
+              <td>08</td>
+              <td>Logo Refinement</td>
+              <td><span class="tool-pill">AI Image Generator + Canva</span></td>
+              <td>“Refine variant B into a clean vector-style brand mark and create a 3-colour iOS app icon system.”</td>
+              <td>Cleaned proportions and exported transparent PNG (<code>bravaloop_logo.png</code>) plus 3 icon backgrounds.</td>
+            </tr>
+            <tr>
+              <td>09</td>
+              <td>Hero &amp; Route Visuals</td>
+              <td><span class="tool-pill">AI Image Generator</span></td>
+              <td>“Photorealistic quiet Costa Brava cove in soft winter morning light, stone houses, pine trees, calm turquoise sea.”</td>
+              <td>Generated matching visual set for hero banner, route cards and Instagram ad placement.</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>App Mockup</td>
+              <td><span class="tool-pill">AI Image Generator</span></td>
+              <td>“Minimalist iPhone mockup displaying the BravaLoop winter app UI with Camí de Ronda and Charming Villages cards.”</td>
+              <td>Aligned UI copy with our slogan and 3-step user flow (Explore, Choose, Experience).</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Landing Page Copy</td>
+              <td><span class="tool-pill">ChatGPT</span></td>
+              <td>“Write 3 headline options (Emotional, Direct, Creative), subheadline, 3 benefits, how it works and CTA.”</td>
+              <td>Chose the emotional headline: <em>“Discover the Costa Brava beyond summer.”</em></td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Code &amp; Publishing</td>
+              <td><span class="tool-pill">Gemini + GitHub Pages</span></td>
+              <td>“Build a responsive single-file index.html integrating our brand system, Instagram ad, show items, AI log and reflection.”</td>
+              <td>Edited filenames (no spaces), verified HEX codes, tested desktop/mobile layout and published on GitHub Pages.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- REFLECTION (EXACTLY 5 SENTENCES) -->
+      <div class="reflection-box">
+        <h3>Reflection: Working with AI (5 Sentences)</h3>
+        <p>
+          Working with AI allowed our team to move quickly from an abstract winter tourism brief to a complete, cohesive brand called BravaLoop. However, we quickly learned that the first AI output is rarely good enough, so we always asked for multiple options and compared them critically. Human judgment was essential to eliminate cliché names like Winter Whispers, refine our target persona Giulia Rossi, and select a logo that actually works as a small mobile app icon. Keeping a consistent visual palette and tone across different tools required clear creative direction and manual editing in Canva and HTML. Overall, AI acted as a fast creative assistant that expanded our possibilities, while we remained the creative directors responsible for every final decision.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER WITH "MADE WITH AI" + LIST OF TOOLS -->
+  <footer>
+    <div class="container">
+      <h3 style="font-size: 1.65rem; color: #fff; margin-bottom: 6px;">BRAVALOOP</h3>
+      <p style="font-size: 0.92rem; letter-spacing: 0.1em; text-transform: uppercase;">Discover more. Experience Brava.</p>
+      <p class="team">
+        Team: <strong>Mar Yu</strong> (Idea &amp; Strategy) · <strong>Berta</strong> (Visuals &amp; Identity) · <strong>Jana</strong> (Text &amp; Storytelling) · Website by <strong>All</strong>
+      </p>
+      <div class="made-with-ai">
+        <span class="ai-badge">Made with AI</span>
+        <p class="ai-tools-list">
+          <strong>Tools used:</strong> ChatGPT (strategy, persona, naming &amp; copy) · AI Image Generator (logos, hero, visuals &amp; app mockup) · Canva (visual refinement &amp; layout) · Gemini (HTML/CSS coding) · GitHub Pages (hosting)
+        </p>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 6px;">AI Brand Challenge · Advertising &amp; PR · Deadline: 7 January 2027</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
